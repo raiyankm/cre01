@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRE - Continuous Religious Education Portal</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="logo-icon"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/><path d="M13 14h3"/></svg>
+                </div>
+                <div class="brand-text">
+                    <h1>CRE</h1>
+                    <span>Continuous Religious Ed.</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-link active" data-tab="dashboard">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-icon"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-link" data-tab="students">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-icon"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <span>Students</span>
+                </button>
+                <button class="nav-link" data-tab="faculty">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-icon"><path d="M2 22 17.586 6.414A2 2 0 0 0 19 5V3h-2a2 2 0 0 0-1.414.586L2 19v3h3Z"/><path d="m14 8 2.5 2.5"/><path d="m9.5 12.5 1.5 1.5"/><path d="m6 16 1.5 1.5"/></svg>
+                    <span>Faculty & Classes</span>
+                </button>
+                <button class="nav-link" data-tab="attendance">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-icon"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                    <span>Attendance</span>
+                </button>
+                <button class="nav-link" data-tab="fees">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-icon"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    <span>Fees Tracking</span>
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <span class="status-dot"></span>
+                <span>Saved to Local Storage</span>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-title">
+                    <h2 id="current-tab-title">Dashboard</h2>
+                    <p id="current-tab-desc">Overview of Continuous Religious Education Portal</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-outline" id="reset-mock-data-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M3 21v-5h5"/></svg>
+                        Reset Data
+                    </button>
+                    <div class="current-date" id="header-date">June 14, 2026</div>
+                </div>
+            </header>
+
+            <!-- Container for Tab Panes -->
+            <div class="tab-content">
+                
+                <!-- TAB: DASHBOARD -->
+                <div class="tab-pane active" id="dashboard-pane">
+                    <!-- Metric Cards Grid -->
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-icon students-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            </div>
+                            <div class="metric-info">
+                                <h3>Total Students</h3>
+                                <p class="metric-value" id="stats-total-students">0</p>
+                                <span class="metric-change positive">Active enrolment</span>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon faculty-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 22 17.586 6.414A2 2 0 0 0 19 5V3h-2a2 2 0 0 0-1.414.586L2 19v3h3Z"/><path d="m14 8 2.5 2.5"/></svg>
+                            </div>
+                            <div class="metric-info">
+                                <h3>Active Faculty</h3>
+                                <p class="metric-value" id="stats-total-faculty">0</p>
+                                <span class="metric-change neutral">Instructors</span>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon attendance-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                            </div>
+                            <div class="metric-info">
+                                <h3>Attendance Rate</h3>
+                                <p class="metric-value" id="stats-attendance-rate">0%</p>
+                                <span class="metric-change positive" id="stats-attendance-change">Average attendance</span>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon fees-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                            </div>
+                            <div class="metric-info">
+                                <h3>Fees Collected</h3>
+                                <p class="metric-value" id="stats-total-fees">₹0</p>
+                                <span class="metric-change text-green" id="stats-fees-pending">₹0 Pending</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visual Reports Section -->
+                    <div class="dashboard-charts-grid">
+                        <div class="chart-card glass">
+                            <div class="chart-header">
+                                <h3>Attendance Trend</h3>
+                                <span class="badge badge-green">Last 5 Classes</span>
+                            </div>
+                            <div class="chart-body">
+                                <canvas id="attendanceChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card glass">
+                            <div class="chart-header">
+                                <h3>Fee Collection Distribution</h3>
+                                <span class="badge badge-blue">Student Summary</span>
+                            </div>
+                            <div class="chart-body">
+                                <canvas id="feesChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Logs & Calendar Info -->
+                    <div class="recent-grid">
+                        <div class="recent-card glass">
+                            <div class="card-header">
+                                <h3>Upcoming & Recent Classes</h3>
+                                <button class="btn btn-sm btn-outline" onclick="app.switchTab('faculty')">View All</button>
+                            </div>
+                            <div class="card-body">
+                                <div class="recent-list" id="dashboard-recent-classes">
+                                    <!-- Dynamic elements from JS -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="recent-card glass">
+                            <div class="card-header">
+                                <h3>Top Student Attendance</h3>
+                                <button class="btn btn-sm btn-outline" onclick="app.switchTab('attendance')">Mark Attendance</button>
+                            </div>
+                            <div class="card-body">
+                                <div class="recent-list" id="dashboard-student-attendance">
+                                    <!-- Dynamic elements from JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB: STUDENTS -->
+                <div class="tab-pane" id="students-pane">
+                    <div class="action-bar">
+                        <div class="search-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="search-icon"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                            <input type="text" id="student-search-input" placeholder="Search by name, place, or school...">
+                        </div>
+                        <button class="btn btn-primary" id="add-student-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
+                            Register New Student
+                        </button>
+                    </div>
+
+                    <div class="table-container glass">
+                        <table class="data-table" id="students-table">
+                            <thead>
+                                <tr>
+                                    <th>Student ID</th>
+                                    <th>Name</th>
+                                    <th>Age</th>
+                                    <th>Place / Address</th>
+                                    <th>Contact</th>
+                                    <th>School</th>
+                                    <th>Parent Contact</th>
+                                    <th>Fee Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="students-table-body">
+                                <!-- Dynamic entries -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- TAB: FACULTY & CLASSES -->
+                <div class="tab-pane" id="faculty-pane">
+                    <div class="split-layout">
+                        <!-- Faculty Registry Column -->
+                        <div class="column-card glass">
+                            <div class="column-header">
+                                <h3>Faculty Registry</h3>
+                                <button class="btn btn-sm btn-primary" id="add-faculty-btn">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
+                                    Add Faculty
+                                </button>
+                            </div>
+                            <div class="column-body">
+                                <div class="table-container">
+                                    <table class="data-table compact-table" id="faculty-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Name</th>
+                                                <th>Subject</th>
+                                                <th>Contact</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="faculty-table-body">
+                                            <!-- Dynamic entries -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Class Logging Column -->
+                        <div class="column-card glass">
+                            <div class="column-header">
+                                <h3>Class Sessions Log</h3>
+                                <button class="btn btn-sm btn-primary" id="log-class-btn">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                                    Log New Class
+                                </button>
+                            </div>
+                            <div class="column-body">
+                                <div class="table-container">
+                                    <table class="data-table compact-table" id="classes-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Date</th>
+                                                <th>Subject</th>
+                                                <th>Faculty</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="classes-table-body">
+                                            <!-- Dynamic entries -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB: ATTENDANCE -->
+                <div class="tab-pane" id="attendance-pane">
+                    <div class="attendance-header-controls">
+                        <div class="form-group flex-group">
+                            <label for="attendance-class-select">Select Class Log / Session:</label>
+                            <select id="attendance-class-select" class="form-control">
+                                <option value="">-- Choose a Session --</option>
+                            </select>
+                        </div>
+                        <div class="session-info-badge" id="selected-session-info-badge">
+                            Select a class to mark attendance
+                        </div>
+                    </div>
+
+                    <!-- Attendance Mark Table -->
+                    <div class="attendance-table-card glass" id="attendance-table-card" style="display: none;">
+                        <div class="card-header-actions">
+                            <h3>Mark Attendance - Student Registry</h3>
+                            <button class="btn btn-outline btn-sm" id="mark-all-present-btn">Mark All Present</button>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table" id="attendance-mark-table">
+                                <thead>
+                                    <tr>
+                                        <th>Student Name</th>
+                                        <th>Place</th>
+                                        <th>Parent Contact</th>
+                                        <th>Attendance Action</th>
+                                        <th>Status Indicator</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="attendance-mark-table-body">
+                                    <!-- Dynamic rows for selecting students attendance -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="card-footer-actions">
+                            <span class="attendance-stats-inline" id="attendance-stats-inline">0 Present, 0 Absent</span>
+                            <button class="btn btn-primary" id="save-attendance-btn">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                                Save Attendance Records
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="no-session-selected-placeholder" id="attendance-placeholder">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="placeholder-icon"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        <h3>No Class Session Selected</h3>
+                        <p>Please select a logged class session from the dropdown above to mark attendance, or register a new class session in the "Faculty & Classes" tab.</p>
+                    </div>
+                </div>
+
+                <!-- TAB: FEES TRACKING -->
+                <div class="tab-pane" id="fees-pane">
+                    <div class="fees-overview-bar">
+                        <div class="fee-stat-card glass">
+                            <h4>Target Total (Required Fees)</h4>
+                            <p id="fee-stat-target">₹0</p>
+                        </div>
+                        <div class="fee-stat-card glass success">
+                            <h4>Total Paid</h4>
+                            <p id="fee-stat-paid">₹0</p>
+                        </div>
+                        <div class="fee-stat-card glass danger">
+                            <h4>Total Outstanding</h4>
+                            <p id="fee-stat-outstanding">₹0</p>
+                        </div>
+                    </div>
+
+                    <div class="action-bar">
+                        <div class="search-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="search-icon"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                            <input type="text" id="fees-search-input" placeholder="Search students for fee logs...">
+                        </div>
+                        <div class="filter-actions">
+                            <select id="fee-filter" class="form-control">
+                                <option value="all">All Fee Statuses</option>
+                                <option value="paid">Fully Paid</option>
+                                <option value="partial">Partially Paid</option>
+                                <option value="unpaid">Unpaid</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-container glass">
+                        <table class="data-table" id="fees-table">
+                            <thead>
+                                <tr>
+                                    <th>Student Name</th>
+                                    <th>Total Required Fee</th>
+                                    <th>Amount Paid</th>
+                                    <th>Remaining Balance</th>
+                                    <th>Payment Status</th>
+                                    <th>Last Payment Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="fees-table-body">
+                                <!-- Dynamic entries -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- ==================== MODALS ==================== -->
+
+    <!-- Modal 1: Student Register/Edit Modal -->
+    <div class="modal" id="student-modal">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h3 id="student-modal-title">Register New Student</h3>
+                <button class="close-btn" id="close-student-modal-btn">&times;</button>
+            </div>
+            <form id="student-form">
+                <input type="hidden" id="student-form-id">
+                <div class="modal-body">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="student-name">Student Full Name *</label>
+                            <input type="text" id="student-name" class="form-control" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group small-group">
+                            <label for="student-age">Age *</label>
+                            <input type="number" id="student-age" class="form-control" min="3" max="100" required placeholder="12">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="student-place">Place / Address *</label>
+                            <input type="text" id="student-place" class="form-control" required placeholder="Kochi, Kerala">
+                        </div>
+                        <div class="form-group">
+                            <label for="student-contact">Contact Number *</label>
+                            <input type="tel" id="student-contact" class="form-control" required placeholder="9876543210">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="student-school">School Name *</label>
+                        <input type="text" id="student-school" class="form-control" required placeholder="St. Mary's School">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="student-parent-name">Parent / Guardian Name *</label>
+                            <input type="text" id="student-parent-name" class="form-control" required placeholder="Robert Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="student-parent-number">Parent Contact Number *</label>
+                            <input type="tel" id="student-parent-number" class="form-control" required placeholder="9876543211">
+                        </div>
+                    </div>
+                    <hr class="form-divider">
+                    <h4 class="form-subtitle">Fee Information (Mandatory)</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="student-required-fee">Annual Course Fee (₹) *</label>
+                            <input type="number" id="student-required-fee" class="form-control" min="0" required value="5000">
+                        </div>
+                        <div class="form-group">
+                            <label for="student-initial-paid">Initial Amount Paid (₹) *</label>
+                            <input type="number" id="student-initial-paid" class="form-control" min="0" required value="0">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" id="cancel-student-modal-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Student Details</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 2: Faculty Modal -->
+    <div class="modal" id="faculty-modal">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h3 id="faculty-modal-title">Add Faculty Member</h3>
+                <button class="close-btn" id="close-faculty-modal-btn">&times;</button>
+            </div>
+            <form id="faculty-form">
+                <input type="hidden" id="faculty-form-id">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="faculty-name">Faculty Name *</label>
+                        <input type="text" id="faculty-name" class="form-control" required placeholder="Father Thomas">
+                    </div>
+                    <div class="form-group">
+                        <label for="faculty-subject">Subject Specialization *</label>
+                        <input type="text" id="faculty-subject" class="form-control" required placeholder="Biblical Studies">
+                    </div>
+                    <div class="form-group">
+                        <label for="faculty-contact">Contact Info *</label>
+                        <input type="text" id="faculty-contact" class="form-control" required placeholder="+91 9988776655">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" id="cancel-faculty-modal-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Faculty</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 3: Class Log Modal -->
+    <div class="modal" id="class-modal">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h3 id="class-modal-title">Log Class Session</h3>
+                <button class="close-btn" id="close-class-modal-btn">&times;</button>
+            </div>
+            <form id="class-form">
+                <input type="hidden" id="class-form-id">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="class-date">Class Date *</label>
+                        <input type="date" id="class-date" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="class-faculty">Instructor *</label>
+                        <select id="class-faculty" class="form-control" required>
+                            <option value="">-- Choose Instructor --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="class-subject">Class Subject / Topic *</label>
+                        <input type="text" id="class-subject" class="form-control" required placeholder="Introduction to Scripture">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" id="cancel-class-modal-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Log Class Session</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 4: Fee Payment Modal -->
+    <div class="modal" id="payment-modal">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h3>Record Fee Payment</h3>
+                <button class="close-btn" id="close-payment-modal-btn">&times;</button>
+            </div>
+            <form id="payment-form">
+                <input type="hidden" id="payment-student-id">
+                <div class="modal-body">
+                    <div class="payment-student-details">
+                        <p>Student Name: <strong id="payment-student-name">...</strong></p>
+                        <p>Total Required Fee: <strong id="payment-total-required">₹0</strong></p>
+                        <p>Already Paid: <strong id="payment-already-paid">₹0</strong></p>
+                        <p>Outstanding Balance: <strong id="payment-outstanding-bal" style="color: var(--danger-color);">₹0</strong></p>
+                    </div>
+                    <div class="form-group">
+                        <label for="payment-amount">Payment Amount (₹) *</label>
+                        <input type="number" id="payment-amount" class="form-control" min="1" required placeholder="Enter amount to pay">
+                    </div>
+                    <div class="form-group">
+                        <label for="payment-date">Payment Date *</label>
+                        <input type="date" id="payment-date" class="form-control" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" id="cancel-payment-modal-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Submit Payment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Main JavaScript file -->
+    <script src="app.js"></script>
+</body>
+</html>
